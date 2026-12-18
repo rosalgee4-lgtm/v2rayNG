@@ -1,5 +1,20 @@
 # v2rayNG
 
+> [!NOTE]
+> 这是 [2dust/v2rayNG](https://github.com/2dust/v2rayNG) 的自用分支，配合 [3x-ui 分支](https://github.com/rosalgee4-lgtm/3x-ui) 使用。版本号在上游版本后加一位（例如 `2.4.7.1`），从本仓库的 [Releases](https://github.com/rosalgee4-lgtm/v2rayNG/releases) 下载。APK 用本分支自己的密钥签名，不能覆盖安装官方版（反之亦然），需先卸载官方版。
+
+## 本分支新增
+
+新增四种节点：**AnyTLS（TLS / REALITY）**、**NaiveProxy**、**Juicity**、**Snell v1–v5（含 http / tls 混淆）**。
+
+- 可导入导出 `anytls://`、`naive+https://`、`juicity://`、`snell://` 链接（与 3x-ui 生成的格式一致），也可在“添加配置”菜单里手动添加和编辑。
+- Xray 不支持这些协议，所以它们由原生库 [AndroidLibXrayLite 分支](https://github.com/rosalgee4-lgtm/AndroidLibXrayLite) 里的中继实现：每个节点在本机开一个带随机账号密码的 SOCKS5 端口，Xray 经它出站。VPN、仅代理、路由、流量统计和真连接测速照常可用。
+- 支持 UDP：AnyTLS、Juicity、Snell v3 及以上（服务器开启 UDP 时）；NaiveProxy 只有 TCP。
+- 可以放进策略组；放进链式代理时只能作为直连服务器的那一跳。
+- 修复：通过系统“分享”导入链接时，不再把 `+` 和 `%` 转义错误解码（原来会导致 `naive+https://` 导入失败）。
+
+---
+
 A V2Ray client for Android, support [Xray core](https://github.com/XTLS/Xray-core) and [v2fly core](https://github.com/v2fly/v2ray-core)
 
 [![API](https://img.shields.io/badge/API-24%2B-yellow.svg?style=flat)](https://developer.android.com/about/versions/lollipop)
@@ -17,7 +32,7 @@ Download the latest release here:
 
 在这里下载最新版本：
 
-[https://github.com/2dust/v2rayNG/releases](https://github.com/2dust/v2rayNG/releases)
+[https://github.com/rosalgee4-lgtm/v2rayNG/releases](https://github.com/rosalgee4-lgtm/v2rayNG/releases)
 
 > [!TIP]
 > v2rayNG is the mobile version. For the desktop version, please visit the v2rayN \
