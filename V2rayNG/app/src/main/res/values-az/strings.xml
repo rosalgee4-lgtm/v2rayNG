@@ -46,6 +46,16 @@
     <string name="menu_item_import_config_manually_wireguard">[WireGuard] əlavə et</string>
     <string name="menu_item_import_config_manually_hysteria2">[Hysteria2] əlavə et</string>
     <string name="menu_item_import_config_manually_masque">[MASQUE] əlavə et</string>
+    <string name="menu_item_import_config_manually_anytls">[AnyTLS] əlavə et</string>
+    <string name="menu_item_import_config_manually_naive">[NaïveProxy] əlavə et</string>
+    <string name="menu_item_import_config_manually_juicity">[Juicity] əlavə et</string>
+    <string name="menu_item_import_config_manually_snell">[Snell] əlavə et</string>
+    <string name="server_lab_username">İstifadəçi adı</string>
+    <string name="server_lab_congestion_control">Sıxlıq nəzarəti</string>
+    <string name="server_lab_snell_version">Snell versiyası</string>
+    <string name="server_lab_obfs_host">Obfs hostu</string>
+    <string name="server_lab_udp">UDP-ni aktiv et</string>
+    <string name="server_snell_obfs_none">Yoxdur</string>
     <string name="confirm_delete_visible_profiles">Hazırda göstərilən bütün profilləri silmək istədiyinizə əminsiniz?</string>
     <string name="confirm_delete_duplicate_profiles">Hazırda göstərilən bütün təkrar profilləri silmək istədiyinizə əminsiniz?</string>
     <string name="confirm_delete_invalid_profiles">Zəhmət olmasa əvvəlcə profilləri sınaqdan keçirin. Hazırda göstərilən bütün yararsız profilləri silmək istədiyinizə əminsiniz?</string>

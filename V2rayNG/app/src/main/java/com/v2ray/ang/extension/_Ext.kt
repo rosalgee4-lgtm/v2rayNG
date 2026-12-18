@@ -79,6 +79,13 @@ fun EConfigType.isComplexType(): Boolean {
 }
 
 /**
+ * Checks if the config type runs through a native relay because Xray-core does not speak it.
+ */
+fun EConfigType.isRelayType(): Boolean {
+    return this == EConfigType.ANYTLS || this == EConfigType.NAIVE || this == EConfigType.JUICITY || this == EConfigType.SNELL
+}
+
+/**
  * Shorthand for delay with Int milliseconds using Duration to avoid legacy Long overload warning.
  */
 suspend fun delay(millis: Int) {

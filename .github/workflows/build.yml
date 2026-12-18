@@ -18,6 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       NDK_VERSION: '30.0.16248370'
+      HAS_KEYSTORE: ${{ secrets.APP_KEYSTORE_BASE64 != '' }}
 
     steps:
     - name: Checkout code
@@ -81,7 +82,8 @@ jobs:
     - name: Download libv2ray
       uses: robinraju/release-downloader@v1.13
       with:
-        repository: '2dust/AndroidLibXrayLite'
+        # The fork builds its own core; the submodule tag names that core's release.
+        repository: '${{ github.repository_owner }}/AndroidLibXrayLite'
         tag: ${{ env.CURRENT_TAG }}
         fileName: 'libv2ray.aar'
         out-file-path: V2rayNG/app/libs/
@@ -93,6 +95,7 @@ jobs:
         java-version: '21'
 
     - name: Decode Keystore
+      if: env.HAS_KEYSTORE == 'true'
       uses: timheuer/base64-to-file@v2.0.0
       id: android_keystore
       with:
@@ -100,19 +103,26 @@ jobs:
         encodedString: ${{ secrets.APP_KEYSTORE_BASE64 }}
 
     - name: Build APK
+      env:
+        KEYSTORE_FILE: ${{ steps.android_keystore.outputs.filePath }}
+        KEYSTORE_PASSWORD: ${{ secrets.APP_KEYSTORE_PASSWORD }}
+        KEYSTORE_ALIAS: ${{ secrets.APP_KEYSTORE_ALIAS }}
+        KEY_PASSWORD: ${{ secrets.APP_KEY_PASSWORD }}
       run: |
         cd ${{ github.workspace }}/V2rayNG
         echo "sdk.dir=${ANDROID_HOME}" > local.properties
         chmod 755 gradlew
+        # Without the release keystore secrets, sign with a throwaway key: the APK installs,
+        # but each such build has its own key and cannot update a previous one in place.
+        if [ "$HAS_KEYSTORE" != "true" ]; then
+          KEYSTORE_FILE="$RUNNER_TEMP/throwaway.jks"
+          KEYSTORE_PASSWORD=throwaway KEY_PASSWORD=throwaway KEYSTORE_ALIAS=throwaway
+          keytool -genkeypair -keystore "$KEYSTORE_FILE" -storepass "$KEYSTORE_PASSWORD" -keypass "$KEY_PASSWORD" \
+            -alias "$KEYSTORE_ALIAS" -keyalg RSA -keysize 2048 -validity 3650 -dname "CN=v2rayNG test build"
+          echo "::warning::No release keystore secrets; APKs are signed with a throwaway test key."
+        fi
         ./gradlew licenseFdroidReleaseReport -PNDK_VERSION="$NDK_VERSION"
-        ./gradlew assembleRelease -PNDK_VERSION="$NDK_VERSION" -Pandroid.injected.signing.store.file=${{ steps.android_keystore.outputs.filePath }} -Pandroid.injected.signing.store.password=${{ secrets.APP_KEYSTORE_PASSWORD }} -Pandroid.injected.signing.key.alias=${{ secrets.APP_KEYSTORE_ALIAS }} -Pandroid.injected.signing.key.password=${{ secrets.APP_KEY_PASSWORD }}
-    
-    - name: Upload arm64-v8a APK
-      uses: actions/upload-artifact@v7
-      if: ${{  success() }}
-      with:
-        name: arm64-v8a
-        path: ${{ github.workspace }}/V2rayNG/app/build/outputs/apk/*/release/*arm64-v8a*.apk
+        ./gradlew assembleRelease -PNDK_VERSION="$NDK_VERSION" -Pandroid.injected.signing.store.file="$KEYSTORE_FILE" -Pandroid.injected.signing.store.password="$KEYSTORE_PASSWORD" -Pandroid.injected.signing.key.alias="$KEYSTORE_ALIAS" -Pandroid.injected.signing.key.password="$KEY_PASSWORD"
 
     - name: Upload armeabi-v7a APK
       uses: actions/upload-artifact@v7

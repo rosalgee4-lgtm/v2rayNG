@@ -125,6 +125,20 @@ object CoreServiceManager {
         startNetworkMonitor(service)
     }
 
+    /**
+     * Starts the native relays the config chains to; a failure releases those already started,
+     * since StopLoop closes relays even when no core runs.
+     */
+    @Throws(Exception::class)
+    private fun startRelays(relays: List<String>) {
+        try {
+            relays.forEach { coreController.startRelay(it) }
+        } catch (e: Exception) {
+            coreController.stopLoop()
+            throw e
+        }
+    }
+
     @Throws(Exception::class)
     private fun launchCore(service: Service, vpnInterface: ParcelFileDescriptor?, isReload: Boolean = false) {
         val guid = MmkvManager.getSelectServer() ?: error("No server selected")
@@ -153,6 +167,7 @@ object CoreServiceManager {
         if (dialerAddr.isNotNullEmpty()) {
             CoreNativeManager.reconcileBrowserDialer(dialerAddr)
         }
+        startRelays(result.relays)
         coreController.startLoop(result.content, tunFd)
 
         if (!isRunning()) {

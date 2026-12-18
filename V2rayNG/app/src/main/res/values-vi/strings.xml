@@ -46,6 +46,16 @@
     <string name="menu_item_import_config_manually_wireguard">Thêm [WireGuard]</string>
     <string name="menu_item_import_config_manually_hysteria2">Thêm [Hysteria2]</string>
     <string name="menu_item_import_config_manually_masque">Thêm [MASQUE]</string>
+    <string name="menu_item_import_config_manually_anytls">Thêm [AnyTLS]</string>
+    <string name="menu_item_import_config_manually_naive">Thêm [NaïveProxy]</string>
+    <string name="menu_item_import_config_manually_juicity">Thêm [Juicity]</string>
+    <string name="menu_item_import_config_manually_snell">Thêm [Snell]</string>
+    <string name="server_lab_username">Tên người dùng</string>
+    <string name="server_lab_congestion_control">Kiểm soát tắc nghẽn</string>
+    <string name="server_lab_snell_version">Phiên bản Snell</string>
+    <string name="server_lab_obfs_host">Máy chủ làm rối</string>
+    <string name="server_lab_udp">Bật UDP</string>
+    <string name="server_snell_obfs_none">Không</string>
     <string name="confirm_delete_visible_profiles">Bạn có chắc muốn xóa tất cả cấu hình đang hiển thị không?</string>
     <string name="confirm_delete_duplicate_profiles">Bạn có chắc muốn xóa tất cả cấu hình trùng lặp đang hiển thị không?</string>
     <string name="confirm_delete_invalid_profiles">Vui lòng kiểm tra các cấu hình trước. Bạn có chắc muốn xóa tất cả cấu hình không hợp lệ đang hiển thị không?</string>

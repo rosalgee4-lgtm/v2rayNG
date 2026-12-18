@@ -46,6 +46,16 @@
     <string name="menu_item_import_config_manually_wireguard">Add [WireGuard]</string>
     <string name="menu_item_import_config_manually_hysteria2">Add [Hysteria2]</string>
     <string name="menu_item_import_config_manually_masque">Add [MASQUE]</string>
+    <string name="menu_item_import_config_manually_anytls">Add [AnyTLS]</string>
+    <string name="menu_item_import_config_manually_naive">Add [NaïveProxy]</string>
+    <string name="menu_item_import_config_manually_juicity">Add [Juicity]</string>
+    <string name="menu_item_import_config_manually_snell">Add [Snell]</string>
+    <string name="server_lab_username">Username</string>
+    <string name="server_lab_congestion_control">Congestion control</string>
+    <string name="server_lab_snell_version">Snell version</string>
+    <string name="server_lab_obfs_host">Obfs host</string>
+    <string name="server_lab_udp">Enable UDP</string>
+    <string name="server_snell_obfs_none">None</string>
     <string name="confirm_delete_visible_profiles">Are you sure you want to delete all profiles currently shown?</string>
     <string name="confirm_delete_duplicate_profiles">Are you sure you want to delete all duplicate profiles currently shown?</string>
     <string name="confirm_delete_invalid_profiles">Please test the profiles first. Are you sure you want to delete all invalid profiles currently shown?</string>

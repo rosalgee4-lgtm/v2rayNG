@@ -16,6 +16,7 @@ import com.v2ray.ang.enums.CoreResolvedType
 import com.v2ray.ang.enums.EConfigType
 import com.v2ray.ang.enums.NetworkType
 import com.v2ray.ang.extension.isNotNullEmpty
+import com.v2ray.ang.extension.isRelayType
 import com.v2ray.ang.handler.MmkvManager
 import com.v2ray.ang.handler.SettingsManager
 import com.v2ray.ang.util.HttpUtil
@@ -200,6 +201,7 @@ object CoreConfigManager {
                 v2rayConfig = v2rayConfig,
                 policyGroupBalancerTags = policyGroupBalancerTags,
                 balancerStrategies = balancerStrategies,
+                relays = configContext.relays,
             )
         }
 
@@ -248,6 +250,7 @@ object CoreConfigManager {
         v2rayConfig: V2rayConfig,
         policyGroupBalancerTags: MutableMap<String, String>,
         balancerStrategies: MutableList<BalancerStrategy>,
+        relays: MutableList<String>,
     ) {
         if (resolvedOutbound.tag in existingTags) {
             LogUtil.w(AppConfig.TAG, "Resolved outbound tag '${resolvedOutbound.tag}' already exists, skipping duplicated entry")
@@ -260,6 +263,7 @@ object CoreConfigManager {
                 prepend = prepend,
                 existingTags = existingTags,
                 v2rayConfig = v2rayConfig,
+                relays = relays,
             )
 
             CoreResolvedType.PROXYCHAIN -> handleProxyChainResolvedOutbound(
@@ -267,6 +271,7 @@ object CoreConfigManager {
                 prepend = prepend,
                 existingTags = existingTags,
                 v2rayConfig = v2rayConfig,
+                relays = relays,
             )
 
             CoreResolvedType.POLICYGROUP -> handlePolicyGroupResolvedOutbound(
@@ -276,6 +281,7 @@ object CoreConfigManager {
                 v2rayConfig = v2rayConfig,
                 policyGroupBalancerTags = policyGroupBalancerTags,
                 balancerStrategies = balancerStrategies,
+                relays = relays,
             )
         }
     }
@@ -288,12 +294,13 @@ object CoreConfigManager {
         prepend: Boolean,
         existingTags: MutableSet<String>,
         v2rayConfig: V2rayConfig,
+        relays: MutableList<String>,
     ) {
         val p = resolvedOutbound.resolvedEntries.firstOrNull() ?: run {
             LogUtil.w(AppConfig.TAG, "NORMAL resolved outbound '${resolvedOutbound.tag}' has empty resolvedProfiles, skipping")
             return
         }
-        val outbound = convertProfile2Outbound(p) ?: run {
+        val outbound = convertProfile2Outbound(p, relays) ?: run {
             LogUtil.w(AppConfig.TAG, "Could not convert NORMAL resolved outbound '${resolvedOutbound.tag}' profile to outbound, skipping")
             return
         }
@@ -314,9 +321,16 @@ object CoreConfigManager {
         prepend: Boolean,
         existingTags: MutableSet<String>,
         v2rayConfig: V2rayConfig,
+        relays: MutableList<String>,
     ) {
+        // A relay dials its server itself, so it can only be the hop nearest the server; any
+        // other position would route its loopback connection through the next hop.
+        if (resolvedOutbound.resolvedEntries.dropLast(1).any { it.profile.configType.isRelayType() }) {
+            LogUtil.w(AppConfig.TAG, "PROXYCHAIN resolved outbound '${resolvedOutbound.tag}' has a relay protocol before its last hop, skipping")
+            return
+        }
         val chainOutbounds = resolvedOutbound.resolvedEntries
-            .mapNotNull { convertProfile2Outbound(it) }
+            .mapNotNull { convertProfile2Outbound(it, relays) }
             .toMutableList()
         if (chainOutbounds.isEmpty()) {
             LogUtil.w(AppConfig.TAG, "PROXYCHAIN resolved outbound '${resolvedOutbound.tag}' has no valid profiles, skipping")
@@ -374,9 +388,10 @@ object CoreConfigManager {
         v2rayConfig: V2rayConfig,
         policyGroupBalancerTags: MutableMap<String, String>,
         balancerStrategies: MutableList<BalancerStrategy>,
+        relays: MutableList<String>,
     ) {
         val memberPairs = resolvedOutbound.resolvedEntries.mapNotNull {
-            convertProfile2Outbound(it)?.let { ob -> ob to it.profile }
+            convertProfile2Outbound(it, relays)?.let { ob -> ob to it.profile }
         }
         if (memberPairs.isEmpty()) {
             LogUtil.w(AppConfig.TAG, "POLICYGROUP resolved outbound '${resolvedOutbound.tag}' has no valid member outbounds, skipping")
@@ -476,7 +491,8 @@ object CoreConfigManager {
         return ConfigResult(
             status = true,
             guid = configContext.guid,
-            content = JsonUtil.toJsonPretty(v2rayConfig) ?: ""
+            content = JsonUtil.toJsonPretty(v2rayConfig) ?: "",
+            relays = configContext.relays.toList(),
         )
     }
 
@@ -1161,7 +1177,13 @@ object CoreConfigManager {
      */
     private fun convertProfile2Outbound(
         entry: ProfileEntry,
+        relays: MutableList<String>,
     ): V2rayConfig.OutboundBean? {
+        if (entry.profile.configType.isRelayType()) {
+            val relay = RelayConfigBuilder.build(entry.profile, Utils.findRandomFreePort()) ?: return null
+            relays.add(relay.config)
+            return relay.outbound
+        }
         if (entry.profile.configType == EConfigType.CUSTOM_OUTBOUND) {
             MmkvManager.decodeServerRaw(entry.guid)?.let {
                 return JsonUtil.fromJsonSafe(it, V2rayConfig.OutboundBean::class.java)

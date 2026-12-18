@@ -46,6 +46,16 @@
     <string name="menu_item_import_config_manually_wireguard">[WireGuard] যোগ করুন</string>
     <string name="menu_item_import_config_manually_hysteria2">[Hysteria2] যোগ করুন</string>
     <string name="menu_item_import_config_manually_masque">[MASQUE] যোগ করুন</string>
+    <string name="menu_item_import_config_manually_anytls">[AnyTLS] যোগ করুন</string>
+    <string name="menu_item_import_config_manually_naive">[NaïveProxy] যোগ করুন</string>
+    <string name="menu_item_import_config_manually_juicity">[Juicity] যোগ করুন</string>
+    <string name="menu_item_import_config_manually_snell">[Snell] যোগ করুন</string>
+    <string name="server_lab_username">ব্যবহারকারীর নাম</string>
+    <string name="server_lab_congestion_control">কনজেশন কন্ট্রোল</string>
+    <string name="server_lab_snell_version">Snell সংস্করণ</string>
+    <string name="server_lab_obfs_host">অবফাস হোস্ট</string>
+    <string name="server_lab_udp">UDP চালু করুন</string>
+    <string name="server_snell_obfs_none">কোনোটিই নয়</string>
     <string name="confirm_delete_visible_profiles">আপনি কি বর্তমানে প্রদর্শিত সব প্রোফাইল মুছে ফেলতে চান?</string>
     <string name="confirm_delete_duplicate_profiles">আপনি কি বর্তমানে প্রদর্শিত সব সদৃশ প্রোফাইল মুছে ফেলতে চান?</string>
     <string name="confirm_delete_invalid_profiles">প্রথমে প্রোফাইলগুলো পরীক্ষা করুন। আপনি কি বর্তমানে প্রদর্শিত সব অবৈধ প্রোফাইল মুছে ফেলতে চান?</string>

@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.v2ray.ang.R
 import com.v2ray.ang.dto.entities.ProfileItem
 import com.v2ray.ang.enums.EConfigType
+import com.v2ray.ang.extension.isRelayType
 import com.v2ray.ang.handler.AngConfigManager
 import com.v2ray.ang.handler.CertificateFingerprintManager
 import com.v2ray.ang.handler.MmkvManager
@@ -44,7 +45,8 @@ class ServerViewModel(application: Application) : BaseViewModel(application) {
                 config.configType == EConfigType.VLESS ||
                 config.configType == EConfigType.TROJAN ||
                 config.configType == EConfigType.SHADOWSOCKS ||
-                config.configType == EConfigType.HYSTERIA2
+                config.configType == EConfigType.HYSTERIA2 ||
+                config.configType.isRelayType()
             ) {
                 return false
             }

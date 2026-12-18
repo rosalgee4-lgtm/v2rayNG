@@ -46,6 +46,16 @@
     <string name="menu_item_import_config_manually_wireguard">添加 [WireGuard]</string>
     <string name="menu_item_import_config_manually_hysteria2">添加 [Hysteria2]</string>
     <string name="menu_item_import_config_manually_masque">添加 [MASQUE]</string>
+    <string name="menu_item_import_config_manually_anytls">添加 [AnyTLS]</string>
+    <string name="menu_item_import_config_manually_naive">添加 [NaïveProxy]</string>
+    <string name="menu_item_import_config_manually_juicity">添加 [Juicity]</string>
+    <string name="menu_item_import_config_manually_snell">添加 [Snell]</string>
+    <string name="server_lab_username">用户名</string>
+    <string name="server_lab_congestion_control">拥塞控制</string>
+    <string name="server_lab_snell_version">Snell 版本</string>
+    <string name="server_lab_obfs_host">混淆主机</string>
+    <string name="server_lab_udp">启用 UDP</string>
+    <string name="server_snell_obfs_none">无</string>
     <string name="confirm_delete_visible_profiles">确定要删除当前显示的所有配置吗？</string>
     <string name="confirm_delete_duplicate_profiles">确定要删除当前显示的所有重复配置吗？</string>
     <string name="confirm_delete_invalid_profiles">请先测试配置。确定要删除当前显示的所有无效配置吗？</string>

@@ -74,9 +74,14 @@ object CoreNativeManager {
      * @param testUrl The URL to test against
      * @return Delay in milliseconds, or -1 if test failed
      */
-    fun measureOutboundDelay(config: String, testUrl: String): Long {
+    fun measureOutboundDelay(config: String, testUrl: String, relays: List<String> = emptyList()): Long {
         return try {
-            Libv2ray.measureOutboundDelay(config, testUrl)
+            if (relays.isEmpty()) {
+                Libv2ray.measureOutboundDelay(config, testUrl)
+            } else {
+                // The probe's own relays live only as long as the probe.
+                Libv2ray.measureOutboundDelayWithRelays(config, relays.joinToString(",", "[", "]"), testUrl)
+            }
         } catch (e: Exception) {
             LogUtil.e(AppConfig.TAG, "Failed to measure outbound delay", e)
             -1L

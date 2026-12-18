@@ -35,6 +35,16 @@ open class FmtBase {
     }
 
     /**
+     * [toUri] for a user info whose halves are already percent-encoded, keeping the ':' between them.
+     */
+    fun toUriRawUserInfo(config: ProfileItem, rawUserInfo: String, dicQuery: HashMap<String, String>): String {
+        val query = if (dicQuery.isEmpty()) "" else "?" + dicQuery.toList()
+            .joinToString(separator = "&", transform = { it.first + "=" + Utils.encodeURIComponent(it.second) })
+        val host = Utils.getIpv6Address(HttpUtil.toIdnDomain(config.server.orEmpty()))
+        return "$rawUserInfo@$host:${config.serverPort}$query#${Utils.encodeURIComponent(config.remarks)}"
+    }
+
+    /**
      * Extracts query parameters from a URI.
      *
      * @param uri the URI to extract query parameters from

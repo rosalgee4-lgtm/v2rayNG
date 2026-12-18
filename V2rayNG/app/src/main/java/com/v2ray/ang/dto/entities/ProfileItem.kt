@@ -74,6 +74,11 @@ data class ProfileItem(
     var bandwidthDown: String? = null,
     var bandwidthUp: String? = null,
 
+    var congestionControl: String? = null,
+    var snellVersion: Int? = null,
+    var obfsHost: String? = null,
+    var udp: Boolean? = null,
+
     var policyGroupType: String? = null,
     var policyGroupSubscriptionId: String? = null,
     var policyGroupFilter: String? = null,

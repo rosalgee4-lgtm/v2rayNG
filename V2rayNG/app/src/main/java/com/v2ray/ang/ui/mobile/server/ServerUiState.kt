@@ -75,6 +75,10 @@ class ServerUiState(
     echConfigList: String = "",
     verifyPeerCertByName: String = "",
     pinnedCA256: String = "",
+    congestionControl: String = "",
+    snellVersion: String = "",
+    obfsHost: String = "",
+    udp: Boolean = false,
     isFetchingCert: Boolean = false
 ) {
     var configType by mutableStateOf(configType)
@@ -131,6 +135,10 @@ class ServerUiState(
     var echConfigList by mutableStateOf(echConfigList)
     var verifyPeerCertByName by mutableStateOf(verifyPeerCertByName)
     var pinnedCA256 by mutableStateOf(pinnedCA256)
+    var congestionControl by mutableStateOf(congestionControl)
+    var snellVersion by mutableStateOf(snellVersion)
+    var obfsHost by mutableStateOf(obfsHost)
+    var udp by mutableStateOf(udp)
     var isFetchingCert by mutableStateOf(isFetchingCert)
 
     var isRemarksError by mutableStateOf(false)
@@ -146,6 +154,8 @@ class ServerUiState(
         val isWireguard = configType == EConfigType.WIREGUARD
         val isMasque = configType == EConfigType.MASQUE
         val isHysteria2 = configType == EConfigType.HYSTERIA2
+        val isSnell = configType == EConfigType.SNELL
+        val hasUsername = isSocksOrHttp || configType == EConfigType.NAIVE || configType == EConfigType.JUICITY
         val isXdrive = network == NetworkType.XDRIVE.type
 
         return initialConfig.copy(
@@ -160,7 +170,7 @@ class ServerUiState(
                 else -> null
             },
             flow = if (isVless) flow else null,
-            username = if (isSocksOrHttp) username else null,
+            username = if (hasUsername) username else null,
             secretKey = if (isWireguard || isMasque) secretKey else null,
             publicKey = when {
                 isWireguard || isMasque -> publicKey
@@ -172,7 +182,7 @@ class ServerUiState(
             localAddress = if (isWireguard || isMasque) localAddress else null,
             mtu = if (isWireguard) mtu.toIntOrNull() else null,
             remoteDNS = if (isWireguard || isMasque) remoteDNS else null,
-            obfs = if (isHysteria2) obfs.nullIfBlank() else null,
+            obfs = if (isHysteria2 || isSnell) obfs.nullIfBlank() else null,
             obfsPassword = if (isHysteria2) obfsPassword else null,
             minPacketSize = if (isHysteria2) minPacketSize.nullIfBlank() else null,
             maxPacketSize = if (isHysteria2) maxPacketSize.nullIfBlank() else null,
@@ -212,7 +222,11 @@ class ServerUiState(
             mldsa65Verify = mldsa65Verify,
             echConfigList = echConfigList,
             verifyPeerCertByName = verifyPeerCertByName,
-            pinnedCA256 = pinnedCA256
+            pinnedCA256 = pinnedCA256,
+            congestionControl = if (configType == EConfigType.JUICITY) congestionControl.nullIfBlank() else null,
+            snellVersion = if (isSnell) snellVersion.toIntOrNull() else null,
+            obfsHost = if (isSnell && obfs.isNotBlank()) obfsHost.nullIfBlank() else null,
+            udp = if (isSnell) udp else null
         )
     }
 
@@ -284,7 +298,11 @@ class ServerUiState(
                 mldsa65Verify = initialConfig.mldsa65Verify ?: "",
                 echConfigList = initialConfig.echConfigList ?: "",
                 verifyPeerCertByName = initialConfig.verifyPeerCertByName ?: "",
-                pinnedCA256 = initialConfig.pinnedCA256 ?: ""
+                pinnedCA256 = initialConfig.pinnedCA256 ?: "",
+                congestionControl = initialConfig.congestionControl ?: "",
+                snellVersion = initialConfig.snellVersion?.toString() ?: "",
+                obfsHost = initialConfig.obfsHost ?: "",
+                udp = initialConfig.udp == true
             )
 
         fun from(

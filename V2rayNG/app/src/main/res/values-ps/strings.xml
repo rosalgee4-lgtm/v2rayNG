@@ -41,6 +41,16 @@
     <string name="menu_item_import_config_manually_wireguard">[WireGuard] زیاتول</string>
     <string name="menu_item_import_config_manually_hysteria2">[Hysteria2] زیاتول</string>
     <string name="menu_item_import_config_manually_masque">[MASQUE] زیاتول</string>
+    <string name="menu_item_import_config_manually_anytls">[AnyTLS] اضافه کړئ</string>
+    <string name="menu_item_import_config_manually_naive">[NaïveProxy] اضافه کړئ</string>
+    <string name="menu_item_import_config_manually_juicity">[Juicity] اضافه کړئ</string>
+    <string name="menu_item_import_config_manually_snell">[Snell] اضافه کړئ</string>
+    <string name="server_lab_username">کارن نوم</string>
+    <string name="server_lab_congestion_control">د ګڼې کنټرول</string>
+    <string name="server_lab_snell_version">د Snell نسخه</string>
+    <string name="server_lab_obfs_host">د پټولو کوربه</string>
+    <string name="server_lab_udp">UDP فعال کړئ</string>
+    <string name="server_snell_obfs_none">هیڅ</string>
     <string name="confirm_delete_visible_profiles">ایا ډاډه یاست چې غواړئ ټول هغه پروفایلونه ړنګ کړئ چې اوس ښکاري؟</string>
     <string name="confirm_delete_duplicate_profiles">ایا ډاډه یاست چې غواړئ ټول تکراري پروفایلونه ړنګ کړئ چې اوس ښکاري؟</string>
     <string name="confirm_delete_invalid_profiles">مهرباني وکړئ لومړی پروفایلونه وازمویئ. ایا ډاډه یاست چې غواړئ ټول ناسم پروفایلونه ړنګ کړئ چې اوس ښکاري؟</string>

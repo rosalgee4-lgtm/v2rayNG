@@ -11,6 +11,8 @@ data class CoreConfigContext(
     val routingRegion: String? = null,
     val resolvedOutbounds: List<ResolvedOutbound> = emptyList(),
     val routingDomainRules: List<RoutingDomainRule> = emptyList(),
+    /** Relay configs collected while building outbounds, for libv2ray to start before the core. */
+    val relays: MutableList<String> = mutableListOf(),
 ) {
     data class ResolvedOutbound(
         val tag: String,

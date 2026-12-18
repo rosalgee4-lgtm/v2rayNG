@@ -46,6 +46,16 @@
     <string name="menu_item_import_config_manually_wireguard">Добавить WireGuard</string>
     <string name="menu_item_import_config_manually_hysteria2">Добавить Hysteria2</string>
     <string name="menu_item_import_config_manually_masque">Добавить MASQUE</string>
+    <string name="menu_item_import_config_manually_anytls">Добавить [AnyTLS]</string>
+    <string name="menu_item_import_config_manually_naive">Добавить [NaïveProxy]</string>
+    <string name="menu_item_import_config_manually_juicity">Добавить [Juicity]</string>
+    <string name="menu_item_import_config_manually_snell">Добавить [Snell]</string>
+    <string name="server_lab_username">Имя пользователя</string>
+    <string name="server_lab_congestion_control">Управление перегрузкой</string>
+    <string name="server_lab_snell_version">Версия Snell</string>
+    <string name="server_lab_obfs_host">Хост обфускации</string>
+    <string name="server_lab_udp">Включить UDP</string>
+    <string name="server_snell_obfs_none">Нет</string>
     <string name="confirm_delete_visible_profiles">Удалить все отображаемые профили?</string>
     <string name="confirm_delete_duplicate_profiles">Удалить все отображаемые дубликаты профилей?</string>
     <string name="confirm_delete_invalid_profiles">Выполните проверку перед удалением! Удалить все отображаемые нерабочие профили?</string>

@@ -32,13 +32,17 @@ import com.v2ray.ang.ui.mobile.base.HelperBaseComponentActivity
 import com.v2ray.ang.ui.mobile.main.component.MainDestination
 import com.v2ray.ang.ui.mobile.main.component.MainScreen
 import com.v2ray.ang.ui.mobile.server.ProfileEditorResult
+import com.v2ray.ang.ui.mobile.server.ServerAnytlsActivity
 import com.v2ray.ang.ui.mobile.server.ServerCustomConfigActivity
 import com.v2ray.ang.ui.mobile.server.ServerGroupActivity
 import com.v2ray.ang.ui.mobile.server.ServerHttpActivity
 import com.v2ray.ang.ui.mobile.server.ServerHysteria2Activity
+import com.v2ray.ang.ui.mobile.server.ServerJuicityActivity
 import com.v2ray.ang.ui.mobile.server.ServerMasqueActivity
+import com.v2ray.ang.ui.mobile.server.ServerNaiveActivity
 import com.v2ray.ang.ui.mobile.server.ServerProxyChainActivity
 import com.v2ray.ang.ui.mobile.server.ServerShadowsocksActivity
+import com.v2ray.ang.ui.mobile.server.ServerSnellActivity
 import com.v2ray.ang.ui.mobile.server.ServerSocksActivity
 import com.v2ray.ang.ui.mobile.server.ServerTrojanActivity
 import com.v2ray.ang.ui.mobile.server.ServerVlessActivity
@@ -216,6 +220,10 @@ open class MainActivity : HelperBaseComponentActivity() {
             EConfigType.WIREGUARD.value -> Intent(this, ServerWireguardActivity::class.java)
             EConfigType.HYSTERIA2.value -> Intent(this, ServerHysteria2Activity::class.java)
             EConfigType.MASQUE.value -> Intent(this, ServerMasqueActivity::class.java)
+            EConfigType.ANYTLS.value -> Intent(this, ServerAnytlsActivity::class.java)
+            EConfigType.NAIVE.value -> Intent(this, ServerNaiveActivity::class.java)
+            EConfigType.JUICITY.value -> Intent(this, ServerJuicityActivity::class.java)
+            EConfigType.SNELL.value -> Intent(this, ServerSnellActivity::class.java)
             else -> Intent(this, ServerHttpActivity::class.java).apply {
                 putExtra("createConfigType", createConfigType)
             }
@@ -252,6 +260,10 @@ open class MainActivity : HelperBaseComponentActivity() {
             EConfigType.WIREGUARD -> ServerWireguardActivity::class.java
             EConfigType.HYSTERIA2 -> ServerHysteria2Activity::class.java
             EConfigType.MASQUE -> ServerMasqueActivity::class.java
+            EConfigType.ANYTLS -> ServerAnytlsActivity::class.java
+            EConfigType.NAIVE -> ServerNaiveActivity::class.java
+            EConfigType.JUICITY -> ServerJuicityActivity::class.java
+            EConfigType.SNELL -> ServerSnellActivity::class.java
             else -> ServerHttpActivity::class.java
         }
         val intent = Intent(this, activityClass).apply {
