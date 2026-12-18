@@ -7,11 +7,11 @@ import androidx.lifecycle.viewModelScope
 import com.v2ray.ang.AppConfig
 import com.v2ray.ang.R
 import com.v2ray.ang.handler.AngConfigManager
+import com.v2ray.ang.handler.ExternalImportText
 import com.v2ray.ang.util.LogUtil
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.net.URLDecoder
 
 class UrlSchemeViewModel(application: Application) : BaseViewModel(application) {
 
@@ -42,7 +42,7 @@ class UrlSchemeViewModel(application: Application) : BaseViewModel(application) 
 
             val imported = withContext(Dispatchers.IO) {
                 val decoded = try {
-                    URLDecoder.decode(text, "UTF-8")
+                    ExternalImportText.decode(text, fromDeepLink = source.action == Intent.ACTION_VIEW)
                 } catch (e: IllegalArgumentException) {
                     LogUtil.e(AppConfig.TAG, "Malformed encoding in external import", e)
                     return@withContext false
