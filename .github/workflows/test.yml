@@ -54,7 +54,8 @@ jobs:
       - name: Download libv2ray
         uses: robinraju/release-downloader@v1.13
         with:
-          repository: '2dust/AndroidLibXrayLite'
+          # The fork builds its own core; the submodule tag names that core's release.
+          repository: '${{ github.repository_owner }}/AndroidLibXrayLite'
           tag: ${{ env.CURRENT_TAG }}
           fileName: 'libv2ray.aar'
           out-file-path: V2rayNG/app/libs/

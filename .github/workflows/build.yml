@@ -159,8 +159,17 @@ jobs:
           path: release
 
       - name: Sign APK files
+        env:
+          GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
         run: |
-          printf '%s' "${{ secrets.GPG_PRIVATE_KEY }}" | gpg --batch --import
+          # Without a GPG key the APKs are released without detached signatures.
+          if [ -z "$GPG_PRIVATE_KEY" ]; then
+            mkdir -p release-files
+            find release -type f -name '*.apk' -exec cp {} release-files/ \;
+            echo "::warning::No GPG_PRIVATE_KEY secret; APKs are released without .sig files."
+            exit 0
+          fi
+          printf '%s' "$GPG_PRIVATE_KEY" | gpg --batch --import
           KEY=$(gpg --list-secret-keys --with-colons | awk -F: '/^fpr:/ {print $10; exit}')
           mkdir -p release-files
 
